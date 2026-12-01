@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Aitha Communications theme. Brand hex values: src/brand/brand.ts. */
+@layer base {
+  :root {
+    --background: 228 23% 96%;      /* wash   #f4f5f8 */
+    --foreground: 225 17% 7%;       /* ink    #0f1115 */
+    --card: 0 0% 100%;              /* paper */
+    --card-foreground: 225 17% 7%;
+    --primary: 354 100% 46%;        /* brand red  #ed0017 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 228 23% 96%;
+    --secondary-foreground: 225 17% 7%;
+    --muted: 228 16% 93%;
+    --muted-foreground: 221 10% 40%; /* #5b6270 */
+    --accent: 228 23% 96%;
+    --accent-foreground: 225 17% 7%;
+    --destructive: 354 100% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 76% 30%;
+    --success-foreground: 0 0% 100%;
+    --warning: 30 100% 42%;
+    --warning-foreground: 0 0% 100%;
+    --border: 231 15% 92%;          /* line   #e8e9ee */
+    --input: 231 15% 92%;
+    --ring: 210 100% 46%;           /* brand blue #0075ea */
+    --radius: 1rem;
+  }
+
+  html {
+    color-scheme: light;
+    background: #f4f5f8;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background:
+      radial-gradient(60rem 40rem at 10% -10%, rgb(237 0 23 / 0.06), transparent 60%),
+      radial-gradient(50rem 40rem at 110% 10%, rgb(0 117 234 / 0.07), transparent 60%),
+      #f4f5f8;
+    background-attachment: fixed;
+    color: #0f1115;
+    font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  ::selection {
+    background: #0075ea;
+    color: white;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0075ea;
+    outline-offset: 3px;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select,
+  label {
+    touch-action: manipulation;
+  }
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, #ed0017 10%, #8a2be2 55%, #0075ea 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@keyframes spin-ring {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-fast {
+  animation: spin-ring 3.5s linear infinite;
+}
+.spin-fast.spin-quick {
+  animation-duration: 0.8s;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(8%, -6%, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-6%, 5%, 0) scale(0.95);
+  }
+}
+.orb {
+  animation: drift 14s ease-in-out infinite;
+  will-change: transform;
+}
+.orb-delay {
+  animation-delay: -7s;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  60%,
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  animation: shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ping-dot {
+  70% {
+    box-shadow: 0 0 0 9px rgb(237 0 23 / 0);
+  }
+}
+.live-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 999px;
+  background: #ed0017;
+  box-shadow: 0 0 0 0 rgb(237 0 23 / 0.6);
+  animation: ping-dot 1.6s ease-out infinite;
+}
+
+@keyframes skeleton {
+  to {
+    background-position: -200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, #eceef2 25%, #f7f8fa 50%, #eceef2 75%);
+  background-size: 200% 100%;
+  animation: skeleton 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-fast,
+  .orb,
+  .shine::after,
+  .live-dot,
+  .skeleton {
+    animation: none;
+  }
+}
